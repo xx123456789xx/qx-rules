@@ -1,0 +1,3 @@
+# Muse (muse.ai) routing rules - Clash/mihomo rule-provider, behavior: classical
+payload:
+  - DOMAIN-SUFFIX,muse.ai
