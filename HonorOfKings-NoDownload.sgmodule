@@ -1,12 +1,11 @@
 #!name=王者荣耀禁止自动下载
-#!desc=v7（2026-12-06 回退版）：v6 按 IP 拦 HTTPDNS 后游戏登录报「网络状况较差」——HTTPDNS 是游戏的通用解析（登录服务器也靠它），此路不通，v7 撤掉两条 IP 拦截，保留全部域名拦截（tcdnos.com 整段、antpcdn.com、gcloudsvcs.com、down-update.qq.com 及老通道兜底）。下载靠游戏本地缓存的 IP 名单运行，网络层只能断其续领；当前队列请用游戏内「全部暂停」处理。想让王者更新时关掉本模块即可。
+#!desc=v8（2026-12-06 定版回退）：回到 v4 的规则集——v5 的 gcloudsvcs.com 与 v6 的 HTTPDNS IP 拦截都会打断游戏登录（两者都是游戏通用基础设施，不是下载专用），全部撤除。保留：tcdnos.com 整段、antpcdn.com、down-update.qq.com 及老通道 down.qq.com/dlied 兜底。下载靠游戏本地缓存的 IP 名单运行，网络层只能断其续领；当前队列请用游戏内「全部暂停」处理。想让王者更新时关掉本模块即可。
 #!category=工具
 #!author=Muse
 
 [Rule]
 DOMAIN-SUFFIX,tcdnos.com,REJECT
 DOMAIN-SUFFIX,antpcdn.com,REJECT
-DOMAIN-SUFFIX,gcloudsvcs.com,REJECT
 DOMAIN,down-update.qq.com,REJECT
 DOMAIN-SUFFIX,down.qq.com,REJECT
 DOMAIN-KEYWORD,dlied,REJECT
