@@ -1,0 +1,8 @@
+#!name=王者荣耀禁止自动下载
+#!desc=拦截王者荣耀的资源/更新下载通道（down.qq.com 与全部 dlied* 下载服务器），登录、对局、聊天、游戏内图片不受影响。想让王者更新时，关掉本模块即可。注意：这两个是腾讯共用下载域名，其他腾讯系 App 的下载类流量（如腾讯视频缓存、其他腾讯游戏更新）也会被一并拦下；微信/QQ 的聊天与支付不走这条线，不受影响。
+#!category=工具
+#!author=Muse
+
+[Rule]
+DOMAIN-SUFFIX,down.qq.com,REJECT
+DOMAIN-KEYWORD,dlied,REJECT
