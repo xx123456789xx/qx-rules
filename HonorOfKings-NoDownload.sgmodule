@@ -1,10 +1,10 @@
 #!name=王者荣耀禁止自动下载
-#!desc=v3（2026-12-06）：v2 后流量统计显示 antpcdn.com 仍在新增下载（+126 MB），v3 加入对 antpcdn.com 的拦截；其余同 v2。登录、对局、游戏内图片不受影响；想让王者更新时关掉本模块即可。
+#!desc=v4（2026-12-06）：tcdnos 上的更新节点前缀不止 downupdate 一族（另有 hwyupdate.* 等），逐前缀拦是打地鼠，v4 改为整段拦截 tcdnos.com——该域名是腾讯云下载专用 CDN，整段拦的误伤仅限其他腾讯系下载类流量（其他腾讯游戏更新、腾讯系 App 资源下载），网页、聊天、对局不受影响。另含 antpcdn.com、down-update.qq.com 及老通道兜底。注意：游戏会缓存已领取的边缘 IP，更新模块后请彻底退出王者重开一次，再观察下载中心。想让王者更新时关掉本模块即可。
 #!category=工具
 #!author=Muse
 
 [Rule]
-DOMAIN-WILDCARD,downupdate.*.tcdnos.com,REJECT
+DOMAIN-SUFFIX,tcdnos.com,REJECT
 DOMAIN-SUFFIX,antpcdn.com,REJECT
 DOMAIN,down-update.qq.com,REJECT
 DOMAIN-SUFFIX,down.qq.com,REJECT
