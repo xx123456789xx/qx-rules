@@ -1,5 +1,5 @@
 #!name=王者荣耀禁止自动下载
-#!desc=v6（2026-12-06）：新增按 IP 拦截腾讯 HTTPDNS 已知节点（182.254.116.120、183.47.121.104）——游戏用 HTTPDNS 绕过系统 DNS 自行解析下载域名，域名规则因此看不见它；腾讯官方文档称 HTTPDNS 异常时 SDK 会回退到系统 DNS，届时域名拦截接管。v5 说明：新增拦截 gcloudsvcs.com（腾讯 GCloud 下载调度）——v4 后游戏冷启动实测：down-update 已被拦死、tcdnos/antpcdn 零连接，下载仍靠调度下发的 IP 池运行，冷启动窗口内唯一可疑的域名级调度请求即 gcloudsvcs.com。v4 说明：tcdnos 上的更新节点前缀不止 downupdate 一族（另有 hwyupdate.* 等），逐前缀拦是打地鼠，v4 改为整段拦截 tcdnos.com——该域名是腾讯云下载专用 CDN，整段拦的误伤仅限其他腾讯系下载类流量（其他腾讯游戏更新、腾讯系 App 资源下载），网页、聊天、对局不受影响。另含 antpcdn.com、down-update.qq.com 及老通道兜底。注意：游戏会缓存已领取的边缘 IP，更新模块后请彻底退出王者重开一次，再观察下载中心。想让王者更新时关掉本模块即可。
+#!desc=v7（2026-12-06 回退版）：v6 按 IP 拦 HTTPDNS 后游戏登录报「网络状况较差」——HTTPDNS 是游戏的通用解析（登录服务器也靠它），此路不通，v7 撤掉两条 IP 拦截，保留全部域名拦截（tcdnos.com 整段、antpcdn.com、gcloudsvcs.com、down-update.qq.com 及老通道兜底）。下载靠游戏本地缓存的 IP 名单运行，网络层只能断其续领；当前队列请用游戏内「全部暂停」处理。想让王者更新时关掉本模块即可。
 #!category=工具
 #!author=Muse
 
@@ -7,8 +7,6 @@
 DOMAIN-SUFFIX,tcdnos.com,REJECT
 DOMAIN-SUFFIX,antpcdn.com,REJECT
 DOMAIN-SUFFIX,gcloudsvcs.com,REJECT
-IP-CIDR,182.254.116.120/32,REJECT,no-resolve
-IP-CIDR,183.47.121.104/32,REJECT,no-resolve
 DOMAIN,down-update.qq.com,REJECT
 DOMAIN-SUFFIX,down.qq.com,REJECT
 DOMAIN-KEYWORD,dlied,REJECT
