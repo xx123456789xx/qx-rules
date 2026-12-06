@@ -1,8 +1,10 @@
 #!name=王者荣耀禁止自动下载
-#!desc=拦截王者荣耀的资源/更新下载通道（down.qq.com 与全部 dlied* 下载服务器），登录、对局、聊天、游戏内图片不受影响。想让王者更新时，关掉本模块即可。注意：这两个是腾讯共用下载域名，其他腾讯系 App 的下载类流量（如腾讯视频缓存、其他腾讯游戏更新）也会被一并拦下；微信/QQ 的聊天与支付不走这条线，不受影响。
+#!desc=v2（2026-12-06 按设备日志实证修订）：王者当前更新下载走 downupdate.*.tcdnos.com 与 down-update.qq.com；旧通道 down.qq.com / dlied 在日志中已零出现，仅保留作兜底。登录、对局、游戏内图片不受影响；想让王者更新时关掉本模块即可。注意：tcdnos 是腾讯云下载 CDN，本模块只拦 downupdate.* 更新节点，不拦整个 tcdnos。
 #!category=工具
 #!author=Muse
 
 [Rule]
+DOMAIN-WILDCARD,downupdate.*.tcdnos.com,REJECT
+DOMAIN,down-update.qq.com,REJECT
 DOMAIN-SUFFIX,down.qq.com,REJECT
 DOMAIN-KEYWORD,dlied,REJECT
