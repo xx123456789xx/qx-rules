@@ -1,0 +1,13 @@
+#!name=拼多多打卡
+#!desc=百亿补贴会员每日打卡 + 消费券点亮（脚本改编自 ZenmoFeiShi/Qx pdddk.js v1.2.0）。首次使用：保持模块启用并开启 MITM，打开拼多多 → 百亿补贴会员页（打卡页）一次，收到「CK 获取成功」通知后，把模块参数 capture 改成 off 并可关闭 MITM，之后每天按设定时间自动打卡（默认 08:18）。CK 失效时会通知，届时把 capture 改回 on、开 MITM、再打开打卡页一次即可。
+#!author=Adapted (orig. ZenmoFeiShi)
+#!homepage=https://github.com/xx123456789xx/qx-rules
+#!arguments=minute:18,hour:8,capture:on
+#!arguments-desc=打卡时间：minute 是分钟（0-59），hour 是小时（0-23），默认每天 08:18。capture 是抓 CK 开关：on 开启抓取，off 关闭（抓到 CK 后改成 off；CK 失效需要重抓时改回 on 并开启 MITM）。
+
+[Script]
+拼多多打卡抓CK = type=http-request, pattern=^https:\/\/(m\.pinduoduo\.net|api\.pinduoduo\.com\/api|mobile\.yangkeduo\.com)\/, script-path=https://raw.githubusercontent.com/xx123456789xx/qx-rules/main/scripts/pdd-checkin.js, argument={{{capture}}}
+拼多多每日打卡 = type=cron, cronexp={{{minute}}} {{{hour}}} * * *, script-path=https://raw.githubusercontent.com/xx123456789xx/qx-rules/main/scripts/pdd-checkin.js, timeout=180, wake-system=1
+
+[MITM]
+hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
